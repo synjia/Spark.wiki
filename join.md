@@ -23,7 +23,7 @@ val DepartmentDF = Seq[(Integer, String)](
 ).toDF("DepartmentID", "DepartmentName")
 ```
 
-* inner join:
+* inner join:inner不考虑key为null的
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"inner").show()
 ```
@@ -43,7 +43,7 @@ EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"right_outer").show()
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_semi").show()
 ```
-* left anti join:
+* left anti join:anti 差集  left_anti+left_semi得left表
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_anti").show()
 ```
