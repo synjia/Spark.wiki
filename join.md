@@ -23,12 +23,30 @@ val DepartmentDF = Seq[(Integer, String)](
 ).toDF("DepartmentID", "DepartmentName")
 ```
 
-* inner join:``
-* full join:``
-* left outer join:``
-* right outer join:``
-* left semi join:``
-* left anti join:``
+* inner join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"inner").show()
+```
+* full join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"full_outer").show()
+```
+* left outer join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_outer").show()
+```
+* right outer join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"right_outer").show()
+```
+* left semi join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_semi").show()
+```
+* left anti join:
+```
+EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_anti").show()
+```
 
 
 
