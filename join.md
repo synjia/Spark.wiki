@@ -22,7 +22,9 @@ val DepartmentDF = Seq[(Integer, String)](
   (null, "CEO")
 ).toDF("DepartmentID", "DepartmentName")
 ```
-
+常见列名相等join：
+---
+null值是关系列通常认为是不相等的，若要认为关系列null值相等可以用下面关系列不相等关系中的 `<=>`来表示
 * inner join:inner不考虑key为null的
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"inner").show()
@@ -47,13 +49,46 @@ EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_semi").show()
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_anti").show()
 ```
-
-
-
-
-
-
-
-
+cross join:
+---
+* cross join:不需要相等条件
+```
+EmployeeDF.crossJoin(DepartmentDF).show(Integer.MAX_VALUE)
+```
+关系列名不相等：
+---
+新数据：
+```val ExDF = Seq[(Integer, String)](
+  (31, "Sales"),
+  (33, "Engineering"),
+  (34, "Clerical"),
+  (35, "Marketing"),
+  (null, "CEO")
+).toDF("ExID", "DepartmentName")
+```
+列不相等join：
+```
+EmployeeDF.join(ExDF, $"DepartmentID"===$"ExID").show
+EmployeeDF.join(ExDF, EmployeeDF("DepartmentID")===ExDF("ExID")).show
+EmployeeDF.join(ExDF, 'DepartmentID==='ExID).show
+```
+值不相等join：
+---
+* 关系运算符：>, >=, <, <=, =!=, ===, <=>
+* 逻辑运算符：&&, ||, ! (unary_!)
+```
+EmployeeDF.join(DepartmentDF, EmployeeDF("DepartmentID")>DepartmentDF("DepartmentID")).show
+```
+null值join：
+---
+```
+EmployeeDF.join(DepartmentDF, EmployeeDF("DepartmentID")<=>DepartmentDF("DepartmentID")).show
+```
+join条件放where里：
+---
+```
+EmployeeDF.crossJoin(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
+EmployeeDF.join(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
+```
 
 [转自](https://blog.csdn.net/timothyzh/article/details/89919157)
