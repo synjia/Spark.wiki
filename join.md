@@ -23,6 +23,7 @@ val DepartmentDF = Seq[(Integer, String)](
 ).toDF("DepartmentID", "DepartmentName")
 ```
 ![join1](https://github.com/synjia/Spark/blob/master/join.png)
+
 常见列名相等join：
 ---
 null值是关系列通常认为是不相等的，若要认为关系列null值相等可以用下面关系列不相等关系中的 `<=>`来表示
@@ -85,11 +86,14 @@ null值join：
 ```
 EmployeeDF.join(DepartmentDF, EmployeeDF("DepartmentID")<=>DepartmentDF("DepartmentID")).show
 ```
+![join2](https://github.com/synjia/Spark/blob/master/join.png)
+
 join条件放where里：
 ---
 ```
 EmployeeDF.crossJoin(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
 EmployeeDF.join(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
 ```
+![join3](https://github.com/synjia/Spark/blob/master/join.png)
 
 [转自](https://blog.csdn.net/timothyzh/article/details/89919157)
