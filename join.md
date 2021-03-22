@@ -22,7 +22,7 @@ val DepartmentDF = Seq[(Integer, String)](
   (null, "CEO")
 ).toDF("DepartmentID", "DepartmentName")
 ```
-![join1](https://github.com/synjia/Spark/blob/master/join.png)
+![join1](https://github.com/synjia/Spark/blob/master/join/join001.png)
 
 常见列名相等join：
 ---
