@@ -86,7 +86,7 @@ null值join：
 ```
 EmployeeDF.join(DepartmentDF, EmployeeDF("DepartmentID")<=>DepartmentDF("DepartmentID")).show
 ```
-![join2](https://github.com/synjia/Spark/blob/master/join.png)
+![join2](https://github.com/synjia/Spark/blob/master/join/join002.jpeg)
 
 join条件放where里：
 ---
@@ -94,6 +94,6 @@ join条件放where里：
 EmployeeDF.crossJoin(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
 EmployeeDF.join(DepartmentDF).where(EmployeeDF("DepartmentID") === DepartmentDF("DepartmentID")).show
 ```
-![join3](https://github.com/synjia/Spark/blob/master/join.png)
+![join3](https://github.com/synjia/Spark/blob/master/join/join003.jpeg)
 
 [转自](https://blog.csdn.net/timothyzh/article/details/89919157)
