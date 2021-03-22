@@ -22,7 +22,6 @@ val DepartmentDF = Seq[(Integer, String)](
   (null, "CEO")
 ).toDF("DepartmentID", "DepartmentName")
 ```
-![join1](https://github.com/synjia/Spark/blob/master/join/join001.png)
 
 常见列名相等join：
 ---
@@ -51,6 +50,8 @@ EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_semi").show()
 ```
 EmployeeDF.join(DepartmentDF,Seq("DepartmentID"),"left_anti").show()
 ```
+![join1](https://github.com/synjia/Spark/blob/master/join/join001.png)
+
 cross join:
 ---
 * cross join:不需要相等条件
