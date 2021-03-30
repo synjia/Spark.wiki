@@ -18,7 +18,7 @@ scala
 ```
 df.withColumn("date",date_format($"date","yyyy-MM-dd"))
 .repartition($"date")
-.write.mode(SaveMode.OverWrite)
+.write.mode(SaveMode.Overwrite)
 .partitionBy("date")
 .parquet("/apps/hive/warehouse/test.db/test/date=${dateStr}")
 ```
