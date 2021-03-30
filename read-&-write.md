@@ -2,7 +2,7 @@ csv
 ===
 scala
 ---
-* write yarn集群默认写到hdfs里:
+* write yarn集群默认写到hdfs里:  
 `df.write.option("header",value=true).mode(SaveMode.Append).csv("/user/test.csv")`
 * read 不写schema默认全是StringType:
 ```
@@ -22,5 +22,5 @@ df.withColumn("date",date_format($"date","yyyy-MM-dd"))
 .partitionBy("date")
 .parquet("/apps/hive/warehouse/test.db/test/date=${dateStr}")
 ```
-* read hdfs路径: 
+* read hdfs路径:   
 `spark.read.parquet("/apps/hive/warehouse/test.db/test")`
